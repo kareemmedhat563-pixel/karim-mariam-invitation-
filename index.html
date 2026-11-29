@@ -92,6 +92,76 @@ textarea{min-height:120px;resize:vertical}
 .chip{font:inherit;font-size:17px;min-width:46px;min-height:46px;padding:0 14px;border-radius:999px;border:1px solid var(--gold);background:rgba(27,5,12,.8);color:var(--ivory);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .chip svg{width:20px;height:20px;fill:currentColor}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r],#cover>*{opacity:1!important;transform:none!important;filter:none!important}.orn path{stroke-dashoffset:0}.grid span{opacity:1}.glow i,.rays{display:none}.sl.on img,.sl.on .ph{animation:none}}
+  /* Envelope Design */
+#cover .envelope {
+    position: relative;
+    width: 280px;
+    height: 180px;
+    margin: 30px auto;
+    perspective: 800px;
+}
+
+#cover .envelope-back {
+    position: absolute;
+    inset: 0;
+    background: #d8b98c;
+    border-radius: 5px;
+    z-index: 1;
+}
+
+#cover .envelope-card {
+    position: absolute;
+    left: 10%;
+    bottom: 10px;
+    width: 80%;
+    height: 150px;
+    background: #fffaf0;
+    color: #8b6a43;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    box-shadow: 0 2px 12px #0002;
+    z-index: 2;
+    transition: transform 1s ease;
+}
+
+#cover .envelope-card span {
+    font-family: Georgia, serif;
+    font-size: 30px;
+}
+
+#cover .envelope-card p {
+    font-size: 13px;
+    letter-spacing: 3px;
+}
+
+#cover .envelope-front {
+    position: absolute;
+    inset: 0;
+    background: #c9a477;
+    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    z-index: 3;
+}
+
+#cover .envelope-flap {
+    position: absolute;
+    inset: 0;
+    background: #b58c5d;
+    clip-path: polygon(0 0, 100% 0, 50% 58%);
+    transform-origin: top;
+    transform: rotateX(0deg);
+    transition: transform 0.8s ease;
+    z-index: 4;
+}
+
+#cover .envelope.opening .envelope-flap {
+    transform: rotateX(180deg);
+}
+
+#cover .envelope.opening .envelope-card {
+    transform: translateY(-100px);
+}
 </style>
 </head>
 <body>
@@ -107,9 +177,20 @@ textarea{min-height:120px;resize:vertical}
 </div>
 
 <div id="cover">
-<p class="c1" data-t="c1"></p>
-<p class="c2" data-t="c2"></p>
-<button class="btn" id="open" type="button" data-t="open"></button>
+    <div class="envelope">
+        <div class="envelope-back"></div>
+        <div class="envelope-card">
+            <span>K &amp; M</span>
+            <p>You're Invited</p>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+    </div>
+
+    <p class="c1" data-t="c1"></p>
+    <p class="c2" data-t="c2"></p>
+
+    <button class="btn" id="open" type="button" data-t="open"></button>
 </div>
 
 <main id="main" tabindex="-1">
