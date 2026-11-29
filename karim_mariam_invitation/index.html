@@ -303,6 +303,7 @@ $("yes").addEventListener("click",function(){rsvp(true)});$("no").addEventListen
 
 /* music (starts only when the guest taps Open; clear play/pause button) */
 var bgm=$("bgm"),mb=$("music");bgm.src=CONFIG.music;
+  bgm.volume = 0.3;
 function mset(){$("mi").setAttribute("d",bgm.paused?"M8 5v14l11-7z":"M6 5h4v14H6zM14 5h4v14h-4z");mb.setAttribute("aria-pressed",String(!bgm.paused))}
 mb.addEventListener("click",function(){bgm.paused?bgm.play().then(mset,mset):(bgm.pause(),mset())});
 bgm.addEventListener("error",function(){mb.hidden=true});
