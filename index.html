@@ -350,7 +350,7 @@ function startAutoScroll() {
         let elapsed = Math.min(time - previousTime, 50);
         previousTime = time;
 
-const speed = window.innerWidth <= 768 ? 180 : 300;
+const speed = window.innerWidth <= 768 ? 90 : 150;
       
         window.scrollBy(0, speed * elapsed / 1000);
 
