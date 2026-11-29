@@ -347,10 +347,14 @@ function startAutoScroll() {
     function scrollFrame(time) {
         if (!previousTime) previousTime = time;
 
-        const elapsed = time - previousTime;
+        let elapsed = Math.min(time - previousTime, 50);
         previousTime = time;
 
-document.scrollingElement.scrollTop += elapsed * (window.innerWidth <= 768 ? 1.8 : 0.8);      const atBottom =
+        const speed = window.innerWidth <= 768 ? 650 : 800;
+
+        window.scrollBy(0, speed * elapsed / 1000);
+
+        const atBottom =
             window.innerHeight + window.scrollY >=
             document.documentElement.scrollHeight - 2;
 
