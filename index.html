@@ -457,12 +457,31 @@ window.addEventListener("pointerdown", stopAutoScroll);
 window.addEventListener("keydown", stopAutoScroll);
 /* opening */
 $("open").addEventListener("click",function(e){
-var r=this.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
-$("cover").classList.add("gone");$("main").classList.add("open");
-setTimeout(function(){$("cover").style.display="none"},1200);
-bgm.play().then(function(){mb.hidden=false;mset()}).catch(function(){});
-scrollTo(0,0);$("main").focus({preventScroll:true});observe();
-setTimeout(startAutoScroll, 1500);
+    var r=this.getBoundingClientRect();
+    burst(r.left+r.width/2,r.top+r.height/2);
+
+    var envelope=document.querySelector("#cover .envelope");
+    envelope.classList.add("opening");
+
+    bgm.play().then(function(){
+        mb.hidden=false;
+        mset();
+    }).catch(function(){});
+
+    setTimeout(function(){
+        $("cover").classList.add("gone");
+        $("main").classList.add("open");
+
+        setTimeout(function(){
+            $("cover").style.display="none";
+        },1200);
+
+        scrollTo(0,0);
+        $("main").focus({preventScroll:true});
+        observe();
+
+        setTimeout(startAutoScroll,1500);
+    },1100);
 });
 function observe(){var els=document.querySelectorAll("[data-r]");
 if(RM||!("IntersectionObserver"in window)){els.forEach(function(e){e.classList.add("in")});return}
