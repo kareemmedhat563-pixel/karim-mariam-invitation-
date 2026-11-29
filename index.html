@@ -350,8 +350,7 @@ function startAutoScroll() {
         const elapsed = time - previousTime;
         previousTime = time;
 
-document.scrollingElement.scrollTop += elapsed * (window.innerWidth <= 768 ? 0.35 : 0.8);
-        const atBottom =
+document.scrollingElement.scrollTop += elapsed * (window.innerWidth <= 768 ? 0.9 : 0.8);        const atBottom =
             window.innerHeight + window.scrollY >=
             document.documentElement.scrollHeight - 2;
 
