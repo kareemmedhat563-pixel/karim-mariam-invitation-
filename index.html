@@ -202,7 +202,7 @@ monogram:"K & M",
 event:{start:[2027,0,31,19,0],hours:4},          // year, month(0=Jan), day, hour, minute
 venue:{en:["Alf Leila wa Leila Hall","Dar Al-Asliha wal-Dhakhira"],ar:["قاعة ألف ليلة وليلة","دار الأسلحة والذخيرة"]},
 mapUrl:"https://maps.app.goo.gl/EhnR4hCsdYH8Zeb48?g_st=ic&utm_source=chatgpt.com",
-whatsapp:"201031320821",                          // country code + number, digits only
+whatsapp:"201062275177",                          // country code + number, digits only
 music:"music.mp3",
 photos:["photos/1.jpg"]   // put your photos in a folder called photos
 };
@@ -339,6 +339,39 @@ addEventListener("pointermove",function(e){mx=e.clientX/W;my=e.clientY/H;cp.x=e.
 document.addEventListener("pointerover",function(e){$("cur").classList.toggle("big",!!(e.target.closest&&e.target.closest("button,a,input,textarea,select")))});
 size();if(!RM)requestAnimationFrame(draw);
 
+  let autoScrollAnimation;
+
+function startAutoScroll() {
+    let previousTime = 0;
+
+    function scrollFrame(time) {
+        if (!previousTime) previousTime = time;
+
+        const elapsed = time - previousTime;
+        previousTime = time;
+
+        document.scrollingElement.scrollTop += elapsed * 0.025;
+
+        const atBottom =
+            window.innerHeight + window.scrollY >=
+            document.documentElement.scrollHeight - 2;
+
+        if (!atBottom) {
+            autoScrollAnimation = requestAnimationFrame(scrollFrame);
+        }
+    }
+
+    autoScrollAnimation = requestAnimationFrame(scrollFrame);
+}
+
+function stopAutoScroll() {
+    cancelAnimationFrame(autoScrollAnimation);
+}
+
+window.addEventListener("wheel", stopAutoScroll);
+window.addEventListener("touchstart", stopAutoScroll);
+window.addEventListener("pointerdown", stopAutoScroll);
+window.addEventListener("keydown", stopAutoScroll);
 /* opening */
 $("open").addEventListener("click",function(e){
 var r=this.getBoundingClientRect();burst(r.left+r.width/2,r.top+r.height/2);
@@ -346,6 +379,7 @@ $("cover").classList.add("gone");$("main").classList.add("open");
 setTimeout(function(){$("cover").style.display="none"},1200);
 bgm.play().then(function(){mb.hidden=false;mset()}).catch(function(){});
 scrollTo(0,0);$("main").focus({preventScroll:true});observe();
+setTimeout(startAutoScroll, 1500);
 });
 function observe(){var els=document.querySelectorAll("[data-r]");
 if(RM||!("IntersectionObserver"in window)){els.forEach(function(e){e.classList.add("in")});return}
