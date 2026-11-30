@@ -511,16 +511,20 @@ $("open").addEventListener("click",function(e){
         $("cover").classList.add("gone");
         $("main").classList.add("open");
 
-        setTimeout(function(){
-            $("cover").style.display="none";
-        },1200);
+  setTimeout(function(){
+    $("cover").style.display="none";
+},1200);
 
-        scrollTo(0,0);
-        $("main").focus({preventScroll:true});
-        observe();
+scrollTo(0,0);
+$("main").focus({preventScroll:true});
+observe();
 
-        setTimeout(startAutoScroll,1500);
-    },1100);
+document.querySelectorAll("[data-r]").forEach(function(el){
+    el.classList.add("in");
+});
+
+setTimeout(startAutoScroll,1500);
+},1100);
 });
 function observe(){var els=document.querySelectorAll("[data-r]");
 if(RM||!("IntersectionObserver"in window)){els.forEach(function(e){e.classList.add("in")});return}
