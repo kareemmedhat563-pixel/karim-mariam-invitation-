@@ -92,19 +92,22 @@ textarea{min-height:120px;resize:vertical}
 .chip{font:inherit;font-size:17px;min-width:46px;min-height:46px;padding:0 14px;border-radius:999px;border:1px solid var(--gold);background:rgba(27,5,12,.8);color:var(--ivory);cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
 .chip svg{width:20px;height:20px;fill:currentColor}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r],#cover>*{opacity:1!important;transform:none!important;filter:none!important}.orn path{stroke-dashoffset:0}.grid span{opacity:1}.glow i,.rays{display:none}.sl.on img,.sl.on .ph{animation:none}}
-  /* Envelope Design */
+
+  /* Luxury Burgundy Envelope */
 #cover .envelope {
     position: relative;
-    width: 280px;
-    height: 180px;
-    margin: 30px auto;
-    perspective: 800px;
+    width: 300px;
+    height: 190px;
+    margin: 35px auto;
+    perspective: 1000px;
+    filter: drop-shadow(0 12px 18px #0005);
 }
 
 #cover .envelope-back {
     position: absolute;
     inset: 0;
-    background: #d8b98c;
+    background: var(--b7);
+    border: 1px solid var(--gold);
     border-radius: 5px;
     z-index: 1;
 }
@@ -112,45 +115,49 @@ textarea{min-height:120px;resize:vertical}
 #cover .envelope-card {
     position: absolute;
     left: 10%;
-    bottom: 10px;
+    bottom: 8px;
     width: 80%;
-    height: 150px;
-    background: #fffaf0;
-    color: #8b6a43;
+    height: 160px;
+    background: var(--ivory);
+    color: var(--b7);
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    box-shadow: 0 2px 12px #0002;
+    box-shadow: 0 3px 15px #0004;
     z-index: 2;
     transition: transform 1s ease;
 }
 
 #cover .envelope-card span {
     font-family: Georgia, serif;
-    font-size: 30px;
+    font-size: 32px;
+    color: var(--gold);
 }
 
 #cover .envelope-card p {
-    font-size: 13px;
+    font-size: 12px;
     letter-spacing: 3px;
+    color: var(--b7);
 }
 
 #cover .envelope-front {
     position: absolute;
     inset: 0;
-    background: #c9a477;
-    clip-path: polygon(0 0, 50% 55%, 100% 0, 100% 100%, 0 100%);
+    background: var(--b6);
+    border: 1px solid var(--gold);
+    border-radius: 5px;
+    clip-path: polygon(0 0, 50% 58%, 100% 0, 100% 100%, 0 100%);
     z-index: 3;
 }
 
 #cover .envelope-flap {
     position: absolute;
     inset: 0;
-    background: #b58c5d;
+    background: var(--b7);
+    border: 1px solid var(--gold);
     clip-path: polygon(0 0, 100% 0, 50% 58%);
     transform-origin: top;
-    transform: rotateX(0deg);
     transition: transform 0.8s ease;
     z-index: 4;
 }
@@ -162,6 +169,7 @@ textarea{min-height:120px;resize:vertical}
 #cover .envelope.opening .envelope-card {
     transform: translateY(-100px);
 }
+  
 </style>
 </head>
 <body>
